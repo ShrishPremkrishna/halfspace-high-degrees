@@ -1,0 +1,23 @@
+name = "HalfspacesHighDegrees"
+version = "1.0.0"
+defaultTargets = ["High"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "Half"
+leanOptions = { relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Noise"
+leanOptions = { relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "High"
+globs = ["High.+"]

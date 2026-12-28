@@ -1,0 +1,80 @@
+\section{Small weights at a fixed degree}\label{sec:fixed}
+We prove Theorem~\ref{thm:fixed}. Fix $m$. In this section constants depend on $m$ only. Let $h_k=He_k/k!$ be the normalized Hermite polynomials, so $\sum_kh_k(x)z^k=e^{xz-z^2/2}$, and let $z_k=h_k(0)$. Then $\E\sgn(g)h_k(g)=\kappa z_{k-1}/k$ and
+\begin{equation}\label{eq:gamma}
+ \gamma_k=\frac{\kappa^2(k-1)!}k\,z_{k-1}^2,\qquad(k-1)\,z_{k-1}=-z_{k-3}.
+\end{equation}
+
+\subsection{Strict signs without threshold}
+\begin{proposition}\label{prop:level}
+Let $f=\sgn(a\cdot x)$ be strict, $\abs a=1$, $\abs{a_i}\le h\le\frac1{3000}$ and $\beta=\sum a_i^4$. Then $W_1(f)\ge K+10^{-7}\beta$, and $W_k(f)\ge\gamma_k-C_kh\beta$ for every $k\ge2$.
+\end{proposition}
+As $\beta>0$, this gives $C_m(f)\ge H_m+(10^{-7}-Ch)\beta>H_m$ for all $m\ge1$ and $h$ small depending on $m$.
+
+\begin{proof}
+The bound for $W_1$ is~\cite[Theorem~1.3]{P2}. For even $k$ we have $\gamma_k=0$. Let $k\ge3$ be odd. We test with an elementary symmetric polynomial. Let $\chi_i=\widehat f(\{i\})$, $u=\chi/\abs\chi$, $U=u\cdot X$, $Z=\sum u_i^3X_i$, $B=\sum u_i^4$. By~\cite[Lemma~3.1]{N}, $\abs{u-a}\le C\sqrt\beta$, $B\le C\beta$, $\abs{\abs\chi-\kappa}\le C\beta$, and $f(X)\ne\sgn U$ only if $\abs U\le\abs{(u-a)\cdot X}$. Let $\sigma_k$ be the $k$th elementary symmetric polynomial of the numbers $u_iX_i$. By Cauchy--Schwarz on the $k$th level
+\begin{equation}\label{eq:leveltest}
+ W_k(f)\ge2\lambda\,\E f\,\sigma_k-\lambda^2\,\E \sigma_k^2\qquad(\lambda\in\R).
+\end{equation}
+
+\emph{The polynomial.} The power sums of the $u_iX_i$ are $U$, $1$, $Z$, $B$ and terms with all moments $O(h\beta)$. Newton's identities give by induction on $k$, with an error whose moments are $O(h\beta)$,
+\[
+ \sigma_k=h_k(U)+\frac13Z\,h_{k-3}(U)-\frac B4\,h_{k-4}(U)+O(h\beta).
+\]
+Indeed $\sum_k\sigma_kz^k=\exp(Uz-\frac{z^2}2+\frac{Zz^3}3-\cdots)$. In the same way $k!\,\E \sigma_k^2=k!\,\sigma_k(u_1^2,\ldots,u_n^2)=1-\binom k2B+O(h\beta)$.
+
+\emph{The moments.} For $j\ne1$
+\[
+ \E\sgn(U)U^j=\E\sgn(g)g^j-\frac B{12}\E(g^4-6g^2+3)\sgn(g)g^j+O(h\beta).
+\]
+For even $j$ both sides vanish. For $j=3$ the left-hand side is $\E\abs U^3$ and the formula is the corrected normal approximation~\cite[Proposition~2.3]{N} for $\abs x^3$. This function is even and twice continuously differentiable, with third derivative $\pm6$ off zero. The Lipschitz constant required there does not enter the bound, so one may first change $\abs x^3$ outside a large interval. For odd $j\ge5$ use induction. Let $F(x)=x^{j-1}\sgn x$, which has a third derivative that is locally Lipschitz. Taylor's formula in one bit gives
+\[
+ \E X_iF(U)=u_i\,\E F'(U)-\frac{u_i^3}3\,\E F'''(U)+O(u_i^4).
+\]
+Multiply by $u_i$ and sum, using $\sum\abs{u_i}^5\le Ch\beta$:
+\[
+ \E\sgn(U)U^j=(j-1)\,\E\sgn(U)U^{j-2}-\frac B3(j-1)(j-2)(j-3)\,\E\sgn(U)U^{j-4}+O(h\beta).
+\]
+For the normal variable the first term alone is exact. In the last term $B$ is already a factor, so $\E\sgn(U)U^{j-4}=\E\sgn(g)g^{j-4}+O(h)$ is enough, also for $j=5$. The right-hand side of the assertion satisfies the same recursion. For $j=1$ we do not use the formula, but the exact value $\E fU=\abs\chi$.
+
+\emph{The mean of $f\sigma_k$.} Split off the linear part $z_{k-1}U$ of $h_k(U)$. The rest is divisible by $U^3$, so replacing $f$ by $\sgn U$ in it costs at most $C\beta^{3/2}\le Ch\beta$, since the two signs differ only where $\abs U\le\abs{(u-a)\cdot X}$ and the moments of $(u-a)\cdot X$ are bounded by powers of $\sqrt\beta$. Similarly in the terms with $Z$ and $B$. The result is
+\[
+ \E f\sigma_k=\frac{\kappa z_{k-1}}k+z_{k-1}(\abs\chi-\kappa)+\frac{\kappa B}4z_{k-3}+O(h\beta).
+\]
+
+\emph{Cancellation.} Take $\lambda=(k-1)!\,\kappa z_{k-1}$ in~\eqref{eq:leveltest}. The main terms give $2\gamma_k-\gamma_k=\gamma_k$. The terms with $B$ are
+\[
+ \lambda\,\frac{\kappa B}2z_{k-3}+\gamma_k\binom k2B=\frac{\kappa^2(k-1)!}2B\,z_{k-1}\bigl(z_{k-3}+(k-1)z_{k-1}\bigr)=0
+\]
+by~\eqref{eq:gamma}. The term $2\lambda z_{k-1}(\abs\chi-\kappa)=2(k-1)!\kappa z_{k-1}^2(\abs\chi-\kappa)$ is not negative, because $\abs\chi^2=W_1(f)\ge K$.
+\end{proof}
+The corresponding cancellation for the noise operator, for all $r$ at once, is in~\cite[Section~3]{N}. There the gain at degree one is spread over all degrees by the parameter $r$. Here a gain at degree one is enough, since $C_m$ contains it.
+
+\subsection{Thresholds}
+For a normal variable let $\Gamma_m(s)$ be the sum of $k!\,(\E\sgn(g-s)h_k(g))^2$ over $k\le m$. So $\Gamma_m(0)=H_m$.
+
+\begin{lemma}\label{lem:threshold}
+$\Gamma_m$ is even and strictly increasing on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+We have $\E\sgn(g-s)h_{k+1}(g)=\frac2{k+1}\varphi(s)h_k(s)$. Hence
+\[
+ \Gamma_m(s)=(2\Phi(s)-1)^2+4\varphi(s)^2\sum_{j<m}\frac{j!}{j+1}h_j(s)^2 .
+\]
+The three-term recursion gives
+$\Gamma_m'(s)=4\varphi(s)D(s)$ with
+\[
+ D(s)=2\Phi(s)-1-2\varphi(s)\sum_{j<m}j!\,h_j(s)h_{j+1}(s),\qquad D'(s)=2\varphi(s)\,m!\,h_m(s)^2 .
+\]
+As $D(0)=0$ and $D$ is strictly increasing, the derivative is positive for $s>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:affine}
+For every $\eps>0$ there is a $\delta>0$ such that $C_m(\sgn(a\cdot x-s))\ge\Gamma_m(s)-\eps$ for all strict $f=\sgn(a\cdot x-s)$ with $\abs a=1$, $\abs{a_i}\le\delta$ and all $s\in\R$.
+\end{lemma}
+\begin{proof}
+Test the level $k$ with $\sigma_k(a_1X_1,\ldots,a_nX_n)$, which is $h_k(a\cdot X)$ up to an error that tends to zero in all moments with $\delta$. By the central limit theorem with bounded moments, uniformly in $s$, $\E f\sigma_k\to\E\sgn(g-s)h_k(g)$, and $k!\,\E \sigma_k^2\to1$. Use the analogue of~\eqref{eq:leveltest} with $\lambda=k!\,\E\sgn(g-s)h_k(g)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Let $\eta>0$ be a bound on the weights that is sufficient for Proposition~\ref{prop:level}, so that $C_m>H_m$ for strict signs without threshold. By Lemma~\ref{lem:threshold} there is $\zeta>0$ with $\Gamma_m(s)\ge H_m+\zeta$ for $\abs s\ge\eta/2$. Take $\delta$ from Lemma~\ref{lem:affine} for $\eps=\zeta/2$ and let $\delta_m=\min(\eta/2,\delta)$. Remove ties by a small shift. If $\abs s\ge\eta/2$, use Lemma~\ref{lem:affine}. If $\abs s<\eta/2$, the lift of Lemma~\ref{lem:lift} is a strict sign without threshold and with weights at most $\eta/2$, and Proposition~\ref{prop:level} applies to it.
+\end{proof}

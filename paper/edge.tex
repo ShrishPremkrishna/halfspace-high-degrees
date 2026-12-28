@@ -1,0 +1,87 @@
+\section{One frequency at a sharp cutoff}\label{sec:edge}
+Let $\mu(t)=\sum_i\sin^2(ta_i)\le t^2$, $\ell_t=\sum_ia_i^2\min(1,t^2a_i^2)$ and $\Delta_1=\abs\Delta\,\one_{\abs S\le1}$.
+
+\begin{proposition}\label{prop:edge}
+There is a $c_0>0$ with $\psi=0$ off $[-c_0,c_0]$, and there are $C,c>0$, such that for all large indices of the sequence, all $0<t\le\frac{c_0}b$ and all $v$ with $\abs v=1$
+\begin{align*}
+ \E\Delta_1\bigl|\pf\sin(tS)-\one_{\mu(t)\le m}\sin(tS)\bigr|&\le C\,b\,\bigl(tb+\sqrt{\ell_t}\bigr)\,e^{-c\abs{m-\mu(t)}/(1+t)},\\
+ \E\Delta_1\bigl|\pf\bigl[(v\cdot X)\cos(tS)\bigr]-\one_{\mu(t)\le m}(v\cdot X)\cos(tS)\bigr|&\le C\,b\,e^{-c\abs{m-\mu(t)}/(1+t)} .
+\end{align*}
+\end{proposition}
+The proof gives $c_0=\frac1{100}$.
+
+\subsection{Products of functions of one sign}
+\begin{lemma}\label{lem:tilt}
+Let $h_i\ge0$ be functions on $\{-1,1\}$, not identically zero, with means $\bar h_i$, and suppose that $\abs{h_i(1)-h_i(-1)}\le\frac{9}{10}(h_i(1)+h_i(-1))$ whenever $\abs{a_i}\le2b$. Then for large indices $\E\prod_ih_i(X_i)\,(1+S^2/b^2)^{-1}\le Cb\prod_i\bar h_i$.
+\end{lemma}
+\begin{proof}
+We have $(1+x^2)^{-1}\le4\int_0^1(1-u)^2\cos(ux/2)\,du$, since the integral is $2(y-\sin y)/y^3$ at $y=x/2$~\cite[proof of Lemma~2.2]{N}. So it suffices to integrate $\abs{\E\prod h_i(X_i)e^{i\vartheta S}}$ over $0\le\vartheta\le\frac1{2b}$ and multiply by a constant times $b$. The $i$-th factor has modulus $\bar h_i(1-(1-r_i^2)\sin^2\vartheta a_i)^{1/2}$ with the bias $r_i\in[-1,1]$ of $h_i$. For $\abs{a_i}\le2b$ this is at most $\bar h_i\exp(-c\vartheta^2a_i^2)$. By~\eqref{eq:light} the product is at most $e^{-c\vartheta^2}\prod\bar h_i$, which is integrable.
+\end{proof}
+
+For complex $z$ put $y_i=ta_i$ and
+\begin{equation}\label{eq:Q}
+ Q(z)=\prod_i\bigl(\cos y_i+izX_i\sin y_i\bigr)=\sum_kz^kQ_k,\qquad Q(1)=e^{itS}.
+\end{equation}
+Here $Q_k$ is the part of $e^{itS}$ of degree $k$, and $Q(-z)$ is $Q(z)$ at the point $-X$.
+
+\begin{lemma}\label{lem:window}
+Let $k\ge0$. For large indices, $0<t\le\frac1{100b}$, $\frac12\le\abs z\le2$, $\abs v\le1$
+\begin{equation}\label{eq:window}
+ \E\abs\Delta\Bigl(1+\Bigl|\frac Sb\Bigr|^k\Bigr)\abs{Q(z)}\,e^{\abs{v\cdot X}}\le C_k\,b\,\exp\Bigl(\frac{\abs z^2-1}2\mu(t)-ct^2(\im z)^2\Bigr).
+\end{equation}
+The same holds if one factor of $Q$ is deleted.
+\end{lemma}
+\begin{proof}
+The square of the modulus of one factor is
+\[
+ \abs{\cos y+izX\sin y}^2=B\,(1-rX),\qquad B=1+(\abs z^2-1)\sin^2y,\quad r=\frac{\im z\,\sin2y}{B} .
+\]
+So $\abs{Q(z)}e^{\pm v\cdot X}$ is a product of functions of one sign, and $\abs\Delta(1+\abs{S/b}^k)\le C_k(1+S^2/b^2)^{-1}$. For $\abs{a_i}\le2b$ we have $\abs{y_i}\le\frac1{50}$, hence $\abs r\le.09$, and with $\abs{v_i}\le1$ the bias of the $i$-th function is less than $.8$. So Lemma~\ref{lem:tilt} applies. It remains to bound the means. The average of $\sqrt{1-r}$ and $\sqrt{1+r}$ is at most $1-\frac{r^2}8$. Hence
+\[
+ \E\bigl(B(1-rX)\bigr)^{1/2}e^{v_iX}\le\sqrt B\Bigl(\cosh v_i\Bigl(1-\frac{r^2}8\Bigr)+\abs r\sinh\abs{v_i}\Bigr)\le\sqrt B\,e^{Cv_i^2-cr^2}.
+\]
+Multiply over $i$, with $\sqrt B\le\exp(\frac12(\abs z^2-1)\sin^2y)$ and $\sum r_i^2\ge ct^2(\im z)^2$ by the weights up to $2b$. Deleting one factor changes both sides by bounded factors.
+\end{proof}
+The term $\sum_ir_iX_i$ of first order in $\im z$ is not split off. It only moves the center of the product measure, and Lemma~\ref{lem:tilt} does not depend on that center.
+
+\subsection{The contour}
+Let $F(z)=\sum_kz^kF_k$ be a polynomial in $z$ whose coefficients $F_k$ are the parts of degree $k$ of $F(1)$. For $R\ne1$
+\[
+ \frac1{2\pi i}\oint_{\abs z=R}\frac{F(z)}{z^{m+1}(1-z)}\,dz=\pf F(1)-\one_{R>1}F(1).
+\]
+Choose $\log R=\frac{\pm1}{2(1+t)}$ with the sign $+$ if $\mu(t)\le m$ and $-$ otherwise. The left-hand side is then the difference in Proposition~\ref{prop:edge}. On the circle $\abs{1-z}\ge c/(1+t)$. Moreover $(R^2-1)\frac{\mu(t)}2-m\log R\le-\frac{\abs{m-\mu(t)}}{2(1+t)}+C$, because $\mu(t)\le t^2$. Suppose we know for $\abs z=R$ and some $M$
+\begin{equation}\label{eq:circle}
+ \E\Delta_1\abs{F(z)}\le M\exp\Bigl(\frac{R^2-1}2\mu(t)\Bigr)\frac1{1+(1+t)^2(\im z)^2} .
+\end{equation}
+The pole costs a factor $C(1+t)$, and $\int_0^{2\pi}(1+(1+t)^2R^2\sin^2\theta)^{-1}d\theta\le C/(1+t)$ returns it. So the difference is at most $CMe^{-c\abs{m-\mu(t)}/(1+t)}$. We prove~\eqref{eq:circle} with $M=Cb(tb+\sqrt{\ell_t})$ and $M=Cb$ in the two cases. In both we use that
+\begin{equation}\label{eq:absorb}
+ t\,\abs{z-1}\le C(1+t\abs{\im z})\quad(\re z\ge0),\qquad t\,\abs{z^2-1}\le C(1+t\abs{\im z}),
+\end{equation}
+as $\abs{R-1}\le C/(1+t)$, and that polynomials in $t\abs{\im z}$ are absorbed by the factor $e^{-ct^2(\im z)^2}$ in~\eqref{eq:window}.
+
+\subsection{The sine}
+Here $F(z)=(Q(z)-Q(-z))/(2i)$. It is odd in $z$, so let $\re z\ge0$.
+
+\emph{Regular case: $\abs{z-1}\abs{\sin y_i}\le\frac14$ for all $i$.} The two values of the $i$-th factor at $X_i=\pm1$ are $g_ie^{\pm i\zeta_i}$ with $\tan\zeta_i=z\tan y_i$, continued from $z=1$. The function $\zeta(z,y)-zy$ vanishes for $z=1$ and is odd in $y$ with derivative zero at $y=0$. A second order expansion of the logarithm gives
+\[
+ \abs{\zeta_i-zy_i}\le C\abs{z-1}\,\abs{y_i}\min(1,y_i^2).
+\]
+Since $\abs{e^u-e^{-u}}\le\abs u(\abs{e^u}+\abs{e^{-u}})$, this yields
+\[
+ \abs{F(z)}\le\tfrac12\Bigl|\sum_i\zeta_iX_i\Bigr|\bigl(\abs{Q(z)}+\abs{Q(-z)}\bigr),\qquad
+ \Bigl|\sum_i\zeta_iX_i\Bigr|\le2t\abs S+C\abs{z-1}\,t\sqrt{\ell_t}\,\bigl(\abs{v\cdot X}+\abs{v'\cdot X}\bigr)
+\]
+with vectors $\abs v,\abs{v'}\le1$, because $\sum_iy_i^2\min(1,y_i^4)\le t^2\ell_t$. Now apply~\eqref{eq:window} with $k=1$ and~\eqref{eq:absorb}.
+
+\emph{Exceptional case.} Now $\abs{z-1}\abs{\sin y_i}>\frac14$ for some $i$. Then $\abs{y_i}\ge\abs{\sin y_i}\ge\frac1{12}$ and $1\le144\,t\sqrt{\ell_t}$. Use $\abs F\le\abs{Q(z)}+\abs{Q(-z)}$ and~\eqref{eq:window}. The additional factor $t$ is harmless. Either $t\le C$, or $\abs{R-1}$ is so small that $\abs{z-1}>\frac14$ implies $\abs{\im z}\ge c$, and then $e^{-ct^2(\im z)^2}$ is smaller than any power of $t$.
+
+\subsection{The cosine with a linear form}
+Multiplication by $X_i$ changes one factor of $Q$. Thus the generating function of $(v\cdot X)e^{itS}$ is
+\[
+ F(z)=\sum_iv_i\bigl(i\sin y_i+zX_i\cos y_i\bigr)\prod_{k\ne i}\bigl(\cos y_k+izX_k\sin y_k\bigr),
+\]
+and $(v\cdot X)\cos(tS)$ belongs to the average of $F$ and the same function for $-t$. Let $D_i=1+(z^2-1)\sin^2y_i$. If $\abs{z^2-1}\sin^2y_i\le\frac12$, the changed factor is $\alpha_iX_i+\alpha_i'$ times the original one, where
+\[
+ \alpha_i=\frac z{D_i},\qquad\alpha_i'=\frac{i(1-z^2)\sin y_i\cos y_i}{D_i},\qquad\abs{D_i}\ge\tfrac12 .
+\]
+These $i$ contribute at most $\abs{Q(z)}\bigl(\abs{\sum v_i\alpha_iX_i}+C\abs{z^2-1}t\bigr)$ by Cauchy--Schwarz, and~\eqref{eq:window} and~\eqref{eq:absorb} apply. For the other $i$ we have $\sin^2y_i\ge\frac1{10}$. There are at most $10t^2$ of them, so the sum of their $\abs{v_i}$ is at most $4t$. Use~\eqref{eq:window} with one factor deleted. If there are any, then $\abs{z^2-1}>\frac12$, and the factor $t$ is absorbed as before.\qed

@@ -1,0 +1,152 @@
+\section{The smooth part}\label{sec:smooth}
+We prove Proposition~\ref{prop:smooth}. For a power series $F(z)=\sum_kF_kz^k$ put
+\[
+ [F]_{>m}=\sum_{k>m,\ k\text{ odd}}F_k .
+\]
+\subsection{The comparison}\label{sec:compare}
+Let $t,u>0$. For odd $k$ the parts of degree $k$ of $\sin tS$ and $\sin uS$ have the scalar product $F_k$, where
+\[
+ F(z)=\prod_iA_i(z),\qquad A_i(z)=\cos ta_i\cos ua_i+z\sin ta_i\sin ua_i .
+\]
+For a standard normal variable instead of $S$ the corresponding function is $\exp(-\frac{t^2+u^2}2+ztu)=\prod_iB_i(z)$ with
+\[
+ B_i(z)=\exp\Bigl(-\frac{a_i^2(t-u)^2}2+(z-1)a_i^2tu\Bigr).
+\]
+The coefficient of $z^k$, here $e^{-(t^2+u^2)/2}(tu)^k/k!$, belongs to the Hermite polynomial of degree $k$. By~\eqref{eq:sine}, $\norm{\pf\ft}^2$ is $K^2\iint\frac{\psi(bt)\psi(bu)}{tu}\sum_{k\le m}F_k\,dt\,du$ over $t,u>0$ and odd $k$, and $\E\ft^2$ is the same integral of the full odd part of $F$ at $z=1$. The normal variable has the same two formulas. We subtract them and replace one factor at a time. This gives the identity
+\begin{equation}\label{eq:compare}
+ \norm{\pf\ft}^2=\sum_{\substack{k\le m\\k\text{ odd}}}\frac{g_k^2}{k!}+\bigl(\E\,\mathsf g(S/b)^2-\E\,\mathsf g(g/b)^2\bigr)
+ -K^2\sum_i\iint_{t,u>0}\frac{\psi(bt)\psi(bu)}{tu}\bigl[(A_i-B_i)M_i\bigr]_{>m}dt\,du,
+\end{equation}
+where $M_i=\prod_{j<i}A_j\prod_{j>i}B_j$ and $g_k=K\int_0^\infty\psi(bt)\,t^{k-1}e^{-t^2/2}dt$.
+
+\begin{lemma}\label{lem:target}
+The first sum in~\eqref{eq:compare} is at least $H_m-o(d\ell)$, and the difference in brackets is $O(b\beta)=o(d\ell)$.
+\end{lemma}
+\begin{proof}
+Let $g_k^\circ$ be $g_k$ with $\psi$ replaced by $1$. Then $(g_k^\circ)^2/k!=\gamma_k\le1$ for odd $k$. Let $\psi=1$ on $[0,\eta]$. For $t\ge\eta/b\ge1$ we have $t^{k-1}\le t^k\le\sqrt{k!}\,e^{k/2}e^{t^2/4}$, since $(t^2/2)^k/k!\le e^{t^2/2}$. Hence
+\[
+ \abs{g_k-g_k^\circ}\le C\sqrt{k!}\;e^{k/2}e^{-\eta^2/(8b^2)}\le C\sqrt{k!}\;e^{-\eta^2/(16b^2)}\qquad(k\le m),
+\]
+because $b^{-2}=m/\ell$ and $\ell\to0$. So the first sum is at least $H_m-Cm\,e^{-\eta^2/(16b^2)}\ge H_m-C'm\,b^8$, and $mb^8=o(d\ell)$.
+
+The function $\mathsf g(x/b)^2-1$ has $L^1$ norm $O(b)$, and its Fourier transform vanishes for $\abs t>\frac1{50b}$. For smaller $t$ the weights up to $2b$ give $\abs{\prod\cos ta_i-e^{-t^2/2}}\le C\beta t^4e^{-t^2/16}$. Fourier inversion gives $O(b\beta)$. Finally $b\le d$ and $\beta=o(\ell)$.
+\end{proof}
+
+\subsection{Mixed products}\label{sec:mixed}
+A \emph{mixed product} is a function
+\begin{equation}\label{eq:mixedproduct}
+ M(z)=\exp\Bigl(-\frac{p(t-u)^2}2+(z-1)ltu\Bigr)\prod_{j\in I}A_j(z)
+\end{equation}
+with $0\le p\le l$, $p+\sum_{j\in I}a_j^2\ge1-3h^2$ and $l+\sum_{j\in I}a_j^2\le1$. The $M_i$ are of this form with $p=l$. In the following lemmas one mixed product is given for each index of the sequence. The passage to all of them at once is explained after Lemma~\ref{lem:bulk}. Let $\mu_M$ be the function~\eqref{eq:mu} for $I$ and $l$, and $T_M$ its crossing point from Lemma~\ref{lem:cross}. We write
+\[
+ \mathcal E=\exp\bigl(-c(\abs{t-T_M}+\abs{u-T_M})\bigr),\qquad\tau=1+t+u,
+\]
+where $c>0$ may change from line to line. So powers of $1+\abs{t-T_M}$ and $1+\abs{u-T_M}$ are absorbed in $\mathcal E$. In particular $\frac1t\mathcal E\le Cd\,\mathcal E$ for $t\ge1$, and $\frac1\tau\mathcal E\le Cd\,\mathcal E$.
+
+\begin{lemma}\label{lem:mixed}
+There are absolute constants $C,c>0$ such that for large indices and $0\le t,u\le\frac1{2b}$
+\begin{equation}\label{eq:boundary}
+ \abs{M_m}\le Cd\,\mathcal E,\qquad
+ \bigl|[(z-1)M]_{>m}-\tfrac12M_m\bigr|\le Cd^2\mathcal E .
+\end{equation}
+For fixed $x,y\in\R$, $t=T_M+x$ and $u=T_M+y$ we have $M_m/d\to(2\pi)^{-1/2}e^{-x^2-y^2}$.
+\end{lemma}
+\begin{proof}
+\emph{The circle.} Let $z=Re^{i\theta}$, $\log R=\pm\frac1{2\tau}$, $\abs\theta\le\pi$. Then
+\begin{equation}\label{eq:mcircle}
+ \abs{M(z)}\le C\exp\bigl((R-1)\mu_M(t)-c(t-u)^2-c\,tu\,\theta^2\bigr).
+\end{equation}
+For one factor use $\abs{A_j(z)}\le\abs{\cos ta_j\cos ua_j}+R\abs{\sin ta_j\sin ua_j}$, where the two moduli have sum at most $1$. The second one differs from $\sin^2ta_j$ by at most $a_j^2t\abs{t-u}$. For $a_j\le2b$ the angles $ta_j,ua_j$ are at most $1$, and the sum of the moduli is $\cos(a_j(t-u))$. This and the angle between the two terms give the factor $\exp(-ca_j^2((t-u)^2+tu\theta^2))$. These $j$ and $p$ carry at least a fixed part of the total mass, by~\eqref{eq:light}. The sum of the errors is at most $\abs{R-1}t\abs{t-u}\le\abs{t-u}$ and is absorbed.
+
+Take the sign of $\log R$ so that $R^{-m}e^{(R-1)\mu_M(t)}\le Ce^{-\abs{m-\mu_M(t)}/(2\tau)}$. Cauchy's formula and~\eqref{eq:mcircle} give
+\[
+ \abs{M_m}\le\frac C\tau\exp\Bigl(-\frac{\abs{m-\mu_M(t)}}{2\tau}-c(t-u)^2\Bigr),
+\]
+since $tu\ge c\tau^2$ unless $\tau\le C$ or $\abs{t-u}\ge c\tau$. By~\eqref{eq:localize} this is at most $\frac C\tau\mathcal E\le Cd\,\mathcal E$.
+
+\emph{The tail.} As $m$ is odd, $[(z-1)M]_{>m}=\sum_{k>m}(-1)^kM_k$. Summing the geometric series in Cauchy's formula gives
+\[
+ [(z-1)M]_{>m}-\frac12M_m=-\frac1{4\pi i}\oint_{\abs z=R}\frac{z-1}{z+1}\,\frac{M(z)}{z^{m+1}}\,dz+\one_{R<1}M(-1).
+\]
+On the circle $\bigl|\frac{z-1}{z+1}\bigr|\le\frac C\tau(1+(\tau\theta)^4)$. This is a gain of $1/\tau$ over the bound for $M_m$. The last term occurs only for $t>T_M$, and by~\eqref{eq:mcircle} at $R=1$, $\theta=\pi$ it is at most $Ce^{-c\tau^2}\le Cd^2\mathcal E$.
+
+\emph{The limit.} On $z=e^{id\xi}$ the logarithm of $M(z)z^{-m}$ is $-\frac{(x-y)^2}2-\frac{\xi^2}2+i\xi(x+y)+o(1)$ for fixed $\xi$. The linear term is $id\xi(\nu-m)$ with $\nu=ltu+\sum_{j\in I}\sin ta_j\sin ua_j+O(1)$. This differs by $O(1)$ from the average of $\mu_M(t)$ and $\mu_M(u)$. Since $\mu_M(T_M)=m$ and $\mu_M(T_M+x)-m=(2+o(1))T_Mx+O(1)$, we get $d(\nu-m)\to x+y$. For the quadratic term let $s_j=\sin ta_j\sin ua_j$. As $\abs z=1$, the factor $A_j=(\cos(a_j(t-u))-s_j)+zs_j$ contributes $-\frac{d^2\xi^2}2(s_j-s_j^2)$, up to an error $o(d^2)\abs{s_j}$, because $\cos(a_j(t-u))\to1$ uniformly in $j$. The sum of $\abs{s_j}$ is at most $tu$, so these errors add up to $o(1)$. We have $d^2\nu\to1$, and the squares are negligible because $s_j^2\le\frac12(\sin^4ta_j+\sin^4ua_j)$ and
+\[
+ d^2\sum_{j\in I}\sin^4ta_j\le d^2t^2\sum_ja_j^2\min(1,t^2a_j^2)\le C\ell\to0,
+\]
+and the same for $u$. The terms of order three and higher are $O(d^3\nu)=O(d)$. The constant term is $-\frac{(x-y)^2}2+o(1)$ because $h\to0$. With~\eqref{eq:mcircle} dominated convergence gives
+\[
+ \frac{M_m}d\to\frac1{2\pi}\int_\R e^{-(x-y)^2/2-\xi^2/2+i\xi(x+y)}d\xi=\frac{e^{-x^2-y^2}}{\sqrt{2\pi}}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:bulk}
+Let $M$ be mixed products along the sequence. Let $\Lambda(t,u)$ be measurable multipliers with $\abs\Lambda\le C(d\tau)^C$ and let $\Lambda_0$ be bounded numbers, depending on the index, with $\Lambda(T_M+x,T_M+y)-\Lambda_0\to0$ for all $x,y$. Then
+\[
+ \iint_{t,u>1}\frac{\psi(bt)\psi(bu)}{tu}\,\Lambda\,[(z-1)M]_{>m}\,dt\,du=\frac{\sqrt{2\pi}}4\,\Lambda_0\,d^3+o(d^3).
+\]
+\end{lemma}
+\begin{proof}
+Substitute $t=T_M+x$, $u=T_M+y$. By~\eqref{eq:boundary} the integrand is at most $Cd^3\mathcal E$. Divided by $d^3$, it differs from $\Lambda_0$ times $\frac12(2\pi)^{-1/2}e^{-x^2-y^2}$ by $o(1)$ at fixed $x,y$, as $bT_M\to0$. The integral of this function is $\sqrt{2\pi}/4$.
+\end{proof}
+\emph{Uniformity.} Let a family of pairs $(M,\Lambda)$ with numbers $\Lambda_0$ be given for each index, with one constant $C$ and one bound for $\Lambda_0$. Suppose that the convergence of $\Lambda-\Lambda_0$ holds for every way to choose one member for each index. Then the $o(d^3)$ is uniform over the family. Otherwise, for some $\eps>0$ and infinitely many indices, a member violates the bound $\eps d^3$. Choose it there, and any member at the other indices. This contradicts the lemma. In the same way the bounds in Lemma~\ref{lem:mixed}, whose constants are absolute, hold from one index on for all mixed products. We use this for the choice of a bit $i$ and of a parameter $v\in[0,1]$.
+
+\subsection{Near the axes}
+\begin{lemma}\label{lem:strip}
+The part of the $i$-th integral in~\eqref{eq:compare} with $t\le1$ or $u\le1$ is $O(a_i^4d)$.
+\end{lemma}
+\begin{proof}
+Let $\pi_0=\min(t,1)\min(u,1)$ and take the circle $\abs z=R=\sqrt m/(64\pi_0)$. On it
+\[
+ \abs{M_i}\le C\exp\Bigl(-\frac{t^2+u^2}{32}+2Rtu\Bigr),\qquad
+ \abs{A_i-B_i}\le CR^2a_i^4(t^2+u^2)^2e^{2Rtu},
+\]
+by~\eqref{eq:light} for the first bound and Taylor's formula for the second. Since one of $t,u$ is at most $1$, $Rtu\le\frac{\sqrt m}{64}\max(1,t,u)$. So the exponentials are at most $C e^{m/4}e^{-(t^2+u^2)/64}$, and
+\[
+ \abs{[(A_i-B_i)M_i]_{>m}}\le Ce^{m/4}R^{2-m}a_i^4(t^2+u^2)^2e^{-(t^2+u^2)/64}.
+\]
+Here $R^{2-m}=(64/\sqrt m)^{m-2}\pi_0^{m-2}$ with $\pi_0^{m-2}\le\pi_0\le tu$ for $m\ge3$. This factor $tu$ cancels the singularity of the weight, and $e^{m/4}(64/\sqrt m)^{m-2}\le Cd$. Integrate over $t$ and $u$.
+\end{proof}
+
+\subsection{One bit}
+\begin{lemma}\label{lem:bit}
+Uniformly in $i$, with $a=a_i$,
+\begin{multline*}
+ \iint_{t,u>1}\frac{\psi(bt)\psi(bu)}{tu}\,[(A_i-B_i)M_i]_{>m}\,dt\,du\\
+ =\frac{\sqrt{2\pi}}4\,d\Bigl(d^2\sin^2\frac ad-a^2\Bigr)+o(d)\,a^2\min\Bigl(1,\frac{a^2}{d^2}\Bigr)+O(a^4d).
+\end{multline*}
+\end{lemma}
+\begin{proof}
+Put $\varrho=a^2tu$, $\delta=a(t-u)$ and $\varpi=e^{-\delta^2/2}$. Then
+\[
+ A_i-B_i=(\cos\delta-\varpi)+(z-1)\sin ta\sin ua-\varpi\bigl(e^{(z-1)\varrho}-1\bigr).
+\]
+\emph{The first term.} It does not contain $z$ and is at most $\delta^4$. For the odd tail of $M=M_i$ we have, on the circle of Lemma~\ref{lem:mixed},
+\begin{equation}\label{eq:oddtail}
+ [M]_{>m}=\frac1{2\pi i}\oint_{\abs z=R}\frac{M(z)}{z^{m+1}(z^2-1)}\,dz+\one_{R<1}\frac{M(1)-M(-1)}2 .
+\end{equation}
+The poles at $\pm1$ cost a factor $C\tau$, and the integral over the angle returns $\frac C\tau$. So the integral is at most $C\mathcal E$. The residues occur only for $t>T_M$. They are at most $Ce^{-c(t-u)^2}$ by~\eqref{eq:mcircle}, and $M(1)$ is in fact of this size, so no factor $\mathcal E$ can be expected there. Since $\int_1^\infty(t-u)^4e^{-c(t-u)^2}\frac{du}u\le\frac Ct$ and $\int_{T_M}^\infty\frac{dt}{t^2}\le Cd$, the first term contributes $O(a^4d)$. Let $r=\abs a/d$.
+
+\emph{Weights $r\le1$.} Write the rest as
+\[
+ (z-1)(\sin ta\sin ua-\varpi\varrho)-\varpi\bigl(e^{(z-1)\varrho}-1-(z-1)\varrho\bigr).
+\]
+For the first part apply Lemma~\ref{lem:bulk} with $\Lambda=r^{-4}(\sin ta\sin ua-\varpi\varrho)$ and $\Lambda_0=r^{-4}(\sin^2r-r^2)$. With $dt=1+o(1)$ and $du=1+o(1)$ at fixed distance from $T_M$, we have $\Lambda\to\Lambda_0$ uniformly in $r\le1$. Indeed $r^{-4}(\sin r\zeta\sin r\zeta'-r^2\zeta\zeta')$ is a continuous function of $r\in[0,1]$, $\zeta$ and $\zeta'$, and $r^{-4}(1-\varpi)\varrho\le\frac12d^2(t-u)^2\,dt\,du$. The same formulas give $\abs\Lambda\le C(d\tau)^4$. The result is $\frac{\sqrt{2\pi}}4d^3(\sin^2r-r^2)+o(d^3r^4)$. The second part has a double zero at $z=1$. In~\eqref{eq:oddtail} for its product with $M_i$ the factor $\abs{e^{(z-1)\varrho}-1-(z-1)\varrho}\le C\abs{z-1}^2\varrho^2e^{\varrho/\tau}$ cancels the pole at $1$, and $\bigl|\frac{z-1}{z+1}\bigr|\le\frac C\tau(1+(\tau\theta)^4)$ on the circle. The residue at $1$ vanishes, and that at $-1$, which occurs only for $t>T_M$, is at most $C\varrho^2e^{-c\tau^2}$. So the odd tail is at most $C\varrho^2\tau^{-2}e^{\varrho/\tau}\mathcal E$. Here $\varrho\le a^2\tau^2$, and $\varrho/\tau\le a^2\tau\le d^2\tau$ is absorbed in $\mathcal E$. The contribution is $O(d^2\cdot a^4d^{-4}\cdot d^2)=O(a^4)=o(d^3r^4)$, as $d^3r^4=a^4/d$.
+
+\emph{Weights $r>1$.} Now
+\[
+ \varpi\bigl(e^{(z-1)\varrho}-1\bigr)M_i=\varpi\varrho\int_0^1(z-1)M_{i,v}\,dv,\qquad M_{i,v}=e^{v(z-1)\varrho}M_i .
+\]
+Each $M_{i,v}$ is a mixed product, with $l$ increased by $va^2$. Apply Lemma~\ref{lem:bulk} to $(z-1)M_i$ with $\Lambda=r^{-2}\sin ta\sin ua$, $\Lambda_0=r^{-2}\sin^2r$. The angle $ta$ need not be close to $\frac ad$, since $r$ is not bounded. But $\abs{\sin ta-\sin\frac ad}\le r\abs{dt-1}$, and therefore
+\[
+ \abs{\Lambda-\Lambda_0}\le\frac{\abs{dt-1}+\abs{du-1}}r\to0 .
+\]
+Also $\abs\Lambda\le d^2tu$. For each $v$ apply the lemma to $(z-1)M_{i,v}$ with $\Lambda=r^{-2}\varpi\varrho=\varpi\,d^2tu$, $\Lambda_0=1$, where $\varpi\to1$ at fixed distance from the crossing point, since $h\to0$. The difference of the two results is $\frac{\sqrt{2\pi}}4d^3(\sin^2r-r^2)+o(d^3r^2)$.
+
+In both cases the main term is the one stated, and $d^3r^2\min(1,r^2)=d\,a^2\min(1,a^2/d^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:smooth}]
+Insert Lemmas~\ref{lem:target}, \ref{lem:strip} and~\ref{lem:bit} into~\eqref{eq:compare}. The sums over $i$ of the errors are $o(d)\ell$ and $O(\beta d)=o(d\ell)$. By $\kappa\sqrt{2\pi}=2$ we have $K^2\frac{\sqrt{2\pi}}4=\frac{\kappa K}2$, so the main terms add up to $\frac{\kappa K}2d\sum_i(a_i^2-d^2\sin^2(a_i/d))$.
+\end{proof}
+Only here the difference $a_i^2-d^2\sin^2(a_i/d)$ appears. It comes from replacing one bit by a normal variable of the same variance at the two frequencies $t=u=1/d$, where the cutoff acts.

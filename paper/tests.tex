@@ -1,0 +1,34 @@
+\section{The mixed term and the tests}\label{sec:tests}
+\subsection{The affected frequencies}
+Let $T$ be the point of Lemma~\ref{lem:cross} for all indices and $l=0$. Since $t+T\ge c(1+t)$, it gives $e^{-c\abs{m-\mu(t)}/(1+t)}\le e^{-c'\abs{t-T}}$ in Proposition~\ref{prop:edge}, and the integral of this over $t$ is bounded. Both statements apply where $\psi(bt)\ne0$, since there $t<\frac{c_0}b$ and $t<\frac1{100b}$. For the sine, $\ell_t\le t^2\beta$ and hence
+\begin{equation}\label{eq:int}
+ \int_0^\infty\abs{\psi(bt)}\,\E\Delta_1\bigl|\pf\sin(tS)-\one_{t\le T}\sin(tS)\bigr|\,\frac{dt}t\le C\,b\,(b+\sqrt\beta)=o(d\ell),
+\end{equation}
+since $b=d\sqrt\ell$ and $\beta=o(\ell)$.
+
+\subsection{Proof of Proposition~\ref{prop:mixed}}
+By~\eqref{eq:moments} the part of $\Delta$ with $\abs S>1$ contributes $O(b^4)$ to $\E\Delta\,\pf\ft$ and $O(b^4/d)$ to the right-hand side, and $b^4/d=o(d\ell)$. Let $\Delta'=\Delta\one_{\abs S\le1}$. Insert~\eqref{eq:sine}. As $bT\to0$ we have $\psi(bt)=1$ for $t\le T$, and by~\eqref{eq:int}
+\[
+ \E\Delta'\pf\ft=K\int_0^T\E\Delta'\sin(tS)\,\frac{dt}t+o(d\ell).
+\]
+Replace $\sin(tS)$ by $tS$. By $\abs{\sin y-y}\le\abs y^3$ and~\eqref{eq:moments} this costs $CT^3b^4=O(d\ell^2)$. The result is $KT\,\E\Delta'S$, and $\abs{T-\frac1d}\,\E\abs{\Delta S}\le\abs{dT-1}\,Cb^2/d=o(d\ell)$.\qed
+
+\subsection{Proof of Proposition~\ref{prop:tests}}
+\emph{One test.} Let $\abs v\to1$, $v\cdot a\to0$, $p=\E\Delta\,v\cdot X=O(b)$ and
+\[
+ g_v=(v\cdot X)\,d\int_0^{1/d}\cos(tS)\,dt .
+\]
+For $t\le1/d$ we have $\mu(t)\le t^2\le m$, so $t\le T$. As in~\eqref{eq:int} the second bound of Proposition~\ref{prop:edge} gives $\E\Delta'\pf g_v=\E\Delta'g_v+O(db)$. The integral in $g_v$ differs from $1/d$ by at most $S^2/d^3$, so $\E\Delta'g_v=\E\Delta'v\cdot X+O(b^3/d^2)$. The part $\abs S>1$ costs $O(b^4)$. Together
+\begin{equation}\label{eq:pair}
+ \E\Delta\,\pf g_v=p+o(b).
+\end{equation}
+
+\emph{The norm of the test.} We claim $\E g_v^2=\frac d\kappa(1+o(1))$. The square of $\sin(x)/x$ is $\int_0^2(1-\frac u2)\cos(ux)\,du$, so
+\[
+ \frac1d\E g_v^2=\int_0^{2/d}\Bigl(1-\frac{td}2\Bigr)\E(v\cdot X)^2\cos(tS)\,dt .
+\]
+For fixed $t$ the mean converges to $e^{-t^2/2}$, because $h\to0$, $v\cdot a\to0$ and $\abs v\to1$. It is at most $C(1+t^2)\exp(-\frac12\mu(t))\le C(1+t^2)e^{-t^2/32}$ for $t\le2/d$, by the weights up to $2b$~\cite[proof of Proposition~6.3]{N}. By dominated convergence the limit is $\int_0^\infty e^{-t^2/2}dt=1/\kappa$.
+
+\emph{Duality.} For real $\lambda$, $\norm{\pf\Delta}^2\ge2\lambda\,\E\Delta\,\pf g_v-\lambda^2\E g_v^2$. Take $\lambda=\kappa p/d$. By~\eqref{eq:pair} and $p=O(b)$ the right-hand side is $\kappa p^2/d-o(b^2/d)$, and $b^2/d=d\ell$.
+
+\emph{Two tests.} Let $p$ and $p'$ belong to $v$ and $v'$. If they are not both zero put $u=(pv+p'v')/\sqrt{p^2+p'^2}$, otherwise $u=v$. Then $\abs u\to1$, $u\cdot a\to0$ and $\E\Delta\,u\cdot X=\sqrt{p^2+p'^2}$. Apply the bound for one test to $u$.\qed

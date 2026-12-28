@@ -1,0 +1,73 @@
+\section{Three estimates}\label{sec:frame}
+\subsection{The sequence}
+Suppose that Theorem~\ref{thm:main}(i) fails. By Section~\ref{sec:reduction} and Corollary~\ref{cor:rigid} there is a sequence of strict $f=\sgn S$, $S=a\cdot X$, $\abs a=1$, and odd $m\to\infty$ with
+\begin{equation}\label{eq:fail}
+ C_m(f)\le H_m,\qquad d=m^{-1/2}\to0,\qquad \ell=\sum_ia_i^2\min(1,a_i^2/d^2)\to0 .
+\end{equation}
+We do not write the index of the sequence. Put
+\[
+ b=d\sqrt\ell,\qquad\beta=\sum_ia_i^4,\qquad h=\max_i\abs{a_i}.
+\]
+If $\abs{a_i}>d$ then $a_i^2\le\ell$, so $h\le d+\sqrt\ell\to0$ and $\beta\le(d^2+h^2)\ell=o(\ell)$. The weights in $(2b,d]$ have square sum at most $\frac14$ and those above $d$ at most $\ell$, both by the definition of $\ell$. Hence
+\begin{equation}\label{eq:light}
+ \sum_{\abs{a_i}\le2b}a_i^2\ge\frac34-\ell .
+\end{equation}
+
+\subsection{The smoothed sign}
+Let $\psi$ be the function fixed in~\cite[Section~5]{N}. It is real, even and smooth, with $\psi=1$ near $0$ and $\psi=0$ off $[-\frac1{100},\frac1{100}]$. As there put
+\begin{equation}\label{eq:sine}
+ \mathsf g(x)=K\int_0^\infty\psi(t)\frac{\sin tx}t\,dt,\qquad
+ \ft=\mathsf g(S/b)=K\int_0^\infty\psi(bt)\frac{\sin tS}t\,dt,\qquad\Delta=f-\ft .
+\end{equation}
+The function $\sgn-\mathsf g$ decays faster than any power. With~\eqref{eq:light} this gives for every $k\ge0$, large indices and $\abs v\le2$~\cite[(6.1)]{N}
+\begin{equation}\label{eq:moments}
+ \E\abs\Delta\,\abs S^k\,e^{\abs{v\cdot X}}\le C_k\,b^{k+1},\qquad
+ \abs\Delta\le Cb^4/(1+\abs S)\ \text{ if }\ \abs S>1 .
+\end{equation}
+
+Let $\pf$ be the orthogonal projection onto the functions of degree at most $m$. Then
+\begin{equation}\label{eq:decomp}
+ C_m(f)-H_m=\bigl(\norm{\pf\ft}^2-H_m\bigr)+2\,\E\Delta\,\pf\ft+\norm{\pf\Delta}^2 .
+\end{equation}
+
+\begin{proposition}[smooth part]\label{prop:smooth}
+$\displaystyle\norm{\pf\ft}^2-H_m\ge\frac{\kappa K}2\,d\sum_i\bigl(a_i^2-d^2\sin^2(a_i/d)\bigr)-o(d\ell)$.
+\end{proposition}
+\begin{proposition}[mixed term]\label{prop:mixed}
+$\displaystyle\E\Delta\,\pf\ft=\frac Kd\,\E\Delta S+o(d\ell)$.
+\end{proposition}
+\begin{proposition}[tests]\label{prop:tests}
+Let $v,v'$ depend on the index, with $\abs v,\abs{v'}\to1$ and $v\cdot v',v\cdot a,v'\cdot a\to0$. Then
+\[
+ \norm{\pf\Delta}^2\ge\frac\kappa d\Bigl((\E\Delta\,v\cdot X)^2+(\E\Delta\,v'\cdot X)^2\Bigr)-o(d\ell).
+\]
+The bound with one of the two terms also holds.
+\end{proposition}
+These are proved in Sections~\ref{sec:smooth} and~\ref{sec:tests}. Section~\ref{sec:rounding} derives a contradiction from them.
+
+\subsection{Where the frequencies cross the cutoff}\label{sec:cross}
+For each index of the sequence let $I$ be a set of coordinates and $l\ge0$ with $1-3h^2\le l+\sum_{j\in I}a_j^2\le1$, and put
+\begin{equation}\label{eq:mu}
+ \mu(t)=lt^2+\sum_{j\in I}\sin^2ta_j .
+\end{equation}
+The case $l=0$ with all coordinates is used in Sections~\ref{sec:edge} and~\ref{sec:tests}, the others in Section~\ref{sec:smooth}.
+
+\begin{lemma}\label{lem:cross}
+There is an absolute $c>0$, and for large indices there is a $T>0$, such that $dT\to1$ and
+\begin{equation}\label{eq:cross}
+ \mu(t)\le m\iff t\le T,\qquad\abs{m-\mu(t)}\ge c\,(t+T)\,\abs{t-T}\qquad\Bigl(0\le t\le\frac1{2b}\Bigr).
+\end{equation}
+Consequently, for $0\le t,u\le\frac1{2b}$ and $\tau=1+t+u$,
+\begin{equation}\label{eq:localize}
+ \frac{\abs{m-\mu(t)}}\tau+(t-u)^2\ge c\bigl(\abs{t-T}+\abs{u-T}\bigr)-C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The derivative of $\mu(t)-t^2$ is $-2\bigl(1-l-\sum_{j\in I}a_j^2\bigr)t+\sum_{j\in I}(a_j\sin2ta_j-2ta_j^2)$. For $dt\le8$ its modulus is at most
+\[
+ 6h^2t+Ct\sum_ja_j^2\min(1,t^2a_j^2)\le C(h^2+\ell)\,t=o(1)\,t .
+\]
+So $\mu$ is increasing there, takes the value $m=d^{-2}$ at one point $T$ with $dT\to1$, and $\abs{\mu(t)-m}\ge\frac12\abs{t^2-T^2}$. For $8/d<t\le\frac1{2b}$ we have $\abs{ta_j}\le1$ for the weights up to $2b$. By~\eqref{eq:light} they and $l$ carry together at least $\frac14$ of the mass, so $\mu(t)\ge\frac{t^2}{16}$. As $m<\frac{t^2}{64}$, we get $\mu(t)-m\ge\frac{3t^2}{64}$, which is at least $c(t+T)\abs{t-T}$.
+
+For~\eqref{eq:localize} let first $u\le2(t+T)$. Then $\tau\le4(t+T)$ and the first term is at least $c\abs{t-T}$. Add $\abs{u-T}\le\abs{u-t}+\abs{t-T}$ and $\abs{u-t}\le(u-t)^2+1$. If $u>2(t+T)$, then $(u-t)^2\ge\frac{u^2}4$, and $\abs{t-T}+\abs{u-T}\le2u\le\frac{u^2}4+4$.
+\end{proof}

@@ -1,0 +1,25 @@
+\section{Resonance}\label{sec:rounding}
+Divide~\eqref{eq:decomp} by $2\kappa$. With $y^2-\sin^2y\ge c\,y^2\min(1,y^2)$, and $y^2-\sin^2y\ge\frac{y^4}3(1-O(y^2))$ for the weights with $\abs{a_i}\le d\ell^{1/4}$, whose fourth powers have the sum $L$, the three propositions give along the sequence~\eqref{eq:fail}
+\begin{equation}\label{eq:three}
+\begin{gathered}
+ \frac{\norm{\pf\ft}^2-H_m}{2\kappa}\ge\max\Bigl(c_1d\ell,\frac{KL}{12d}\Bigr)-o(d\ell),\qquad
+ \frac{2\,\E\Delta\,\pf\ft}{2\kappa}=\frac\kappa d\,\E\Delta S+o(d\ell),\\
+ \frac{\norm{\pf\Delta}^2}{2\kappa}\ge\frac{(\E\Delta\,v\cdot X)^2+(\E\Delta\,v'\cdot X)^2}{2d}-o(d\ell).
+\end{gathered}
+\end{equation}
+with an absolute $c_1>0$. In~\cite{N} the same quantities belong to the noise operator at correlation $1-2d^2$. There $S_r(\ft)-G(r)$ has the lower bounds in the first formula~\cite[(5.4)]{N}, the mixed term is that of the second~\cite[Proposition~6.1]{N}, and $S_r(\Delta)$ has the lower bound in the third~\cite[Proposition~6.3]{N}. The scale $b$, the function $\Delta$ and the loss $\ell$ are the same functions of $a$ and $d$.
+
+\begin{proposition}[{\cite[Sections~7 and~8]{N}}]\label{prop:res}
+Suppose that for every sequence as in~\eqref{eq:fail} the estimates~\eqref{eq:three} hold, the last one for all $v,v'$ as in Proposition~\ref{prop:tests} and also with one of its two terms. Then there is no such sequence.
+\end{proposition}
+The hypothesis is the content of Propositions~\ref{prop:smooth} to~\ref{prop:tests}, so this proves Theorem~\ref{thm:main}(i). It is made for every sequence and not only for a given one, because the argument passes to subsequences and chooses $v,v'$ only then. The condition $C_m(f)\le H_m$ in~\eqref{eq:fail} says that the sum of the three left-hand sides is at most zero.
+
+The proof in~\cite{N} uses strictness, $h\to0$, $\ell\to0$ and~\eqref{eq:light}, the functions $\Delta$ and $\psi$, the three estimates, and $S_r(\Delta)\ge0$, here $\norm{\pf\Delta}^2\ge0$. No other property of the noise operator enters. We recall its steps. By the first two parts of~\eqref{eq:three}, $\E\Delta S\le-cb^2$. The Fourier transform of $\Delta$ as a function of $S$ then forces $ta$ to be within bounded distance of $\pi\Z^n$ for some $t$ of order $1/b$. On a subsequence
+\[
+ a=\rho(k+w),\qquad k\in\Z^n,\quad w\perp a,\quad\abs w\le C,\quad\rho/b\to\tau_*\in(0,1],
+\]
+and $L\ge(1-o(1))\rho^2$. On the slices $k\cdot X=j$ local limit theorems and a Poisson summation give $\E\Delta S=\kappa\rho^2(\frac16-\frac12\E\xi^2+o(1))$, where $\xi$ is the distance of $w\cdot X$ from the integers whose parity is not that of $k\cdot X$. In the unit $K\rho^2/(2d)$ the sum of~\eqref{eq:three} becomes
+\[
+ \frac12-\E\xi^2+\sum_v\Bigl(\frac{\E\Delta\,v\cdot X}{\kappa\rho}\Bigr)^2\le o(1).
+\]
+One linear test and the stability of Szarek's inequality leave two cases for $w$: a multiple $tu$ of a vector $u$ with two entries $\pm1$, or an even number, at least four, of entries $\pm\frac12$. In both, the form $(k+w)\cdot X$ has ties up to a small perturbation. As $f$ has no ties, the perturbation is not zero and decides on them. The linear test in its direction gives a further positive term that does not tend to zero, a contradiction. The constants in~\eqref{eq:three} matter here, since in the first case $\frac12-\E\xi^2$ can be as small as $-\frac12(1-2t)^2$, and the test $u$ gives exactly this amount back.

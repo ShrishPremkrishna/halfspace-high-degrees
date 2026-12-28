@@ -1,0 +1,33 @@
+\section{Formal verification and provenance}\label{sec:formal}
+The proof is written in Lean~4~\cite{Lean} (version 4.37.0-rc2) with the library mathlib~\cite{mathlib} (commit \texttt{0c200c9b54}). It consists of 278 files. Of these, 205 are taken unchanged from the formal proof of~\cite{N}, among them the proof of the bound of~\cite{P2} used in Section~\ref{sec:fixed}. The other 73 have 16\,728 lines. One of them, for Section~\ref{sec:rounding}, was made by a script from 37 further modules of~\cite{N}, with the sequence~\eqref{eq:fail} in place of the one there and small changes in three proofs.
+
+The file \code{Challenge.lean} states the results with mathlib alone. There \code{HighDegree.main} is Theorem~\ref{thm:main}, with one $m_0$ and one $\delta$, arbitrary real weights in part~(i) and $\abs a=1$ in part~(ii), every threshold and both values on ties. \code{HighDegree.fixed} is Theorem~\ref{thm:fixed}. They are proved as \code{HighDegree.verifiedMain} and \code{HighDegree.verifiedFixed} in \code{Final.lean}, which also refutes the same statements with $\frac3\pi$ in place of $\frac2\pi$. All 278 files were compiled from their sources in the release folder. The compile times add up to 34 minutes. Lean reports for both theorems only the axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Two proof checkers independent of Lean's kernel, con-leche and nanoda, accepted both theorems with everything they use. The first also matched the statements with those of \code{Challenge.lean}. The file \code{Remarks.lean} was not part of this check.
+
+\begin{table}[ht]\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.55\textwidth}@{}}\toprule
+Text&Lean theorem\\ \midrule
+Theorem~\ref{thm:main}(i), $\abs a=1$&\code{high}, from \code{high\_of\_low}\\
+Theorem~\ref{thm:main}(ii), from (i) and Theorem~\ref{thm:fixed}&\code{goal}, from \code{goal\_of\_high\_fixed}\\
+Theorem~\ref{thm:fixed}&\code{Fix.fixed}\\
+Lemma~\ref{lem:lift}, Section~\ref{sec:reduction}&\code{lift\_mass}, \code{lift\_unit}, \code{high\_of\_odd}\\
+Proposition~\ref{prop:rigid}, Corollary~\ref{cor:rigid}&\code{sharp\_tail}, \code{strict\_tail}, \code{rigidity}\\
+Lemmas~\ref{lem:poly}, \ref{lem:regular}&\code{step\_poly}, \code{regular\_tail}\\
+Lemma~\ref{lem:cross}&\code{Circle.Hybrid.separation}, \code{Circle.loc\_scalar}\\
+Lemma~\ref{lem:target}, \eqref{eq:compare}&\code{target\_le}, \code{full\_norm}, \code{comparison}\\
+Lemma~\ref{lem:mixed}&\code{Circle.Hybrid.coeff\_envelope}, \code{step\_error}, \code{Circle.Hybrid.local\_coefficient}\\
+Lemma~\ref{lem:bulk}&\code{bulk}\\
+Lemmas~\ref{lem:strip}, \ref{lem:bit}, Proposition~\ref{prop:smooth}&\code{strip\_part}, \code{near\_bit}, \code{eq4\_low\_cut}\\
+Lemmas~\ref{lem:tilt}, \ref{lem:window}, Proposition~\ref{prop:edge}&\code{prod\_concentration}, \code{res\_prod}, \code{eleven}\\
+Propositions~\ref{prop:mixed}, \ref{prop:tests}&\code{mixed}, \code{transverse}\\
+Proposition~\ref{prop:res}&\code{sharp\_rounding}\\
+Proposition~\ref{prop:level}, odd $k\ge3$&\code{Fix.level\_low}\\
+Lemmas~\ref{lem:threshold}, \ref{lem:affine}&\code{Fix.curve\_mono}, \code{Fix.mass\_affine}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The text and the formal proof. Names are relative to \code{Halfspace.Noise}.}\label{tab:formal}
+\end{table}
+
+Table~\ref{tab:formal} lists the main statements, and the file \code{claims.md} compares every numbered statement with its Lean declaration. The text follows the argument of the formal proof. The main differences in form are these. The three estimates of Section~\ref{sec:frame} are divided by $2\kappa$ in Lean, as in~\eqref{eq:three}. The theorems \code{mixed} and \code{transverse} have Proposition~\ref{prop:edge} as a hypothesis, which \code{eleven} supplies. The estimates in Propositions~\ref{prop:mixed}, \ref{prop:tests}, \ref{prop:edge} and~\ref{prop:res} are proved there for every cutoff function with the properties used, and Proposition~\ref{prop:smooth} for the function $\psi$ of the text. In Proposition~\ref{prop:level} Lean has $W_1(f)\ge K$ as a hypothesis for odd $k\ge3$, and supplies it from~\cite{P2}. The file \code{Remarks.lean} proves Corollary~\ref{cor:tail}, the values and the limit of $H_m$, the limit of $C_m$ for majorities, \eqref{eq:abel} and its two consequences for the noise stability in Section~\ref{sec:follows}. The bound of~\cite{P4}, the monotonicity for majorities and the other statements about earlier work are cited. They are not part of this formal proof, and the two theorems do not depend on them.
+
+\emph{Provenance.} AI systems found the proofs, wrote the formalization, searched the literature and wrote this paper (Anthropic Claude and OpenAI Codex). No person has checked the arguments.

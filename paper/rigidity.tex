@@ -1,0 +1,80 @@
+\section{Near equality}\label{sec:rigidity}
+For $\abs a=1$ and $m\ge1$ put $\ell_m(a)=\sum_ia_i^2\min(1,ma_i^2)$ and $\mu(t)=\sum_i\sin^2ta_i$.
+
+\begin{proposition}\label{prop:rigid}
+\begin{enumerate}
+\item For every $\eps>0$ there is an $m_1$ with $\sqrt m\,\tail m(f)\le\kappa K+\eps$ for all $m\ge m_1$ and every strict halfspace $f$.
+\item For every $0<\eps_0\le1$ there are $\theta<1$ and $m_1$ such that $\sqrt m\,\tail m(f)\le\theta\kappa K$ for all $m\ge m_1$ and every strict $f=\sgn(a\cdot x)$ with $\abs a=1$ and $\ell_m(a)\ge\eps_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}\label{cor:rigid}
+Let $f_j=\sgn(a^{(j)}\cdot x)$ be strict with $\abs{a^{(j)}}=1$, let $m_j\to\infty$ be odd, and let $C_{m_j}(f_j)\le H_{m_j}$. Then $\ell_{m_j}(a^{(j)})\to0$.
+\end{corollary}
+\begin{proof}
+Let $\omega_i=4^{-i}\binom{2i}i$. As $\sum_i\omega_i/(2i+1)=\frac\pi2$, we have $1-H_m=K\sum_{i\ge J}\omega_i/(2i+1)$ with $J=\frac{m+1}2$. From $\omega_i-\omega_{i+1}=\omega_i/(2i+2)$ the sum is at least $\omega_J$, and $\omega_J^2(2J+1)\ge\frac2\pi$ by Wallis. So
+\begin{equation}\label{eq:gauss}
+ 1-H_m\ge\frac{\kappa K}{\sqrt{m+2}}\qquad(m\text{ odd}).
+\end{equation}
+If $\ell_{m_j}\ge\eps_0>0$ along a subsequence, then part (ii) and $\tail{m_j}\ge1-H_{m_j}$ contradict~\eqref{eq:gauss}.
+\end{proof}
+
+\subsection{The probability of a change}
+Let $f=\sgn(a\cdot x-s)$ be strict, $\abs a=1$, and let $N(\rho)=\frac12(1-S_\rho(f))$ be the probability that $f$ changes if each bit is flipped with probability $p=(1-\rho)/2$. Let $I$ be the random set of flipped bits, $V=\sum_{i\in I}a_iX_i$ and $\chi_i=\widehat f(\{i\})$. By Peres' identity $N(\rho)=\E f\sgn V$. The function $\E_I\sgn V$ has no constant term. Its part of degree at least two has norm at most $p$, since the coefficient at $A$ needs $A\subseteq I$. Its linear coefficients are $\sqrt p\,\alpha_i$ with $\abs\alpha\le1$ and $\sqrt p\,a\cdot\alpha=\E\abs V$ \cite[Lemma~4.2]{N}. So
+\begin{equation}\label{eq:change}
+ \abs{N(\rho)-\sqrt p\,\chi\cdot\alpha}\le p .
+\end{equation}
+Let $\abs{a_i}\le h\le\frac12$. Then $\abs{\chi-\kappa e^{-s^2/2}a}\le4200h$ by~\cite[Lemma~4.3]{N}. We insert this, and use the formula $\E\abs V=K\int_0^\infty(1-\E\cos tV)\,dt/t^2$, where
+\[
+ \E\cos tV=\prod_i\bigl(1-2p\sin^2(ta_i/2)\bigr).
+\]
+For $\rho=e^{-2c}$ the product differs from $e^{-2c\mu(t/2)}$ by at most $C\min(1,c^2t^2)$. This gives, uniformly in $n$, $a$ and $s$,
+\begin{equation}\label{eq:change2}
+ N(e^{-2c})=\kappa e^{-s^2/2}\,K\int_0^\infty\bigl(1-e^{-2c\mu(t/2)}\bigr)\frac{dt}{t^2}+O(c+h\sqrt c)\qquad(c\ge0).
+\end{equation}
+
+\subsection{From noise to a sharp cutoff}
+The next lemma is the device of Karamata~\cite{Ka}, who used such polynomials to pass from power series to partial sums.
+\begin{lemma}\label{lem:poly}
+For $0<\zeta\le\frac12$ there is a polynomial $q$ with $q(1)=0$ and, on $[0,1]$, $q\ge0$ and $q(x)\le1+\zeta(1-x)$, such that $q\ge1$ on $[0,e^{-2}]$ and $q(x)\le\zeta(1-x)$ for $x\ge e^{-2(1-\zeta)}$.
+\end{lemma}
+\begin{proof}
+Let $u$ be continuous, $1$ on $[0,e^{-2}]$, $0$ on $[e^{-2(1-\zeta)},1]$ and linear between. By Weierstrass some polynomial $v$ satisfies $0\le v(x)-u(x)/(1-x)\le\zeta$ on $[0,1]$. Take $q(x)=(1-x)v(x)$.
+\end{proof}
+
+\begin{lemma}\label{lem:regular}
+For every $\eps>0$ there are $\tau>0$ and $m_1$ such that for $m\ge m_1$ and every strict $f=\sgn(a\cdot x-s)$ with $\abs a=1$ and $\abs{a_i}\le\tau$
+\[
+ \sqrt m\,\tail m(f)\le\kappa K\,e^{-s^2/2}\Bigl(1+\frac{\ell_m(a)}{200}\Bigr)^{-1/2}+\eps .
+\]
+\end{lemma}
+\begin{proof}
+Let $q=\sum_jq_jx^j$ be as in Lemma~\ref{lem:poly}. As $\sum_jq_j=0$,
+\[
+ \tail m(f)\le\sum_A\widehat f(A)^2q(e^{-2\abs A/m})=\sum_jq_jS_{e^{-2j/m}}(f)=-2\sum_jq_j\,N(e^{-2j/m}).
+\]
+Insert~\eqref{eq:change2} with $c=j/m$. The main terms add up to
+\[
+ 2\kappa e^{-s^2/2}K\int_0^\infty q\bigl(e^{-2\mu(t/2)/m}\bigr)\frac{dt}{t^2},
+\]
+and the errors are $m^{-1/2}O_q(\tau+m^{-1/2})$. The signs of the $q_j$ are the reason why~\eqref{eq:change2} is needed from both sides. The integrand is at most $t^{-2}$ where $\mu(t/2)\ge(1-\zeta)m$, plus $\zeta(1-e^{-2\mu(t/2)/m})t^{-2}$ everywhere. Since $\mu(t/2)\le t^2/4$, the second part contributes $O(\zeta m^{-1/2})$. In the first region $t^2/4\ge m/2$. From $y^2-\sin^2y\ge\frac1{50}\min(y^2,y^4)$ with $y=ta_i/2$ we get $\mu(t/2)\le\frac{t^2}4(1-\frac{\ell_m(a)}{100})$ there, and hence $\frac{t^2}4\ge(1-\zeta)m(1+\frac{\ell_m(a)}{200})$. Integrate $t^{-2}$ from the smallest such $t$. Then let $\zeta$ be small, $\tau$ small depending on $q$, and $m$ large.
+\end{proof}
+
+\subsection{Large weights}
+\begin{proof}[Proof of Proposition~\ref{prop:rigid}]
+\emph{(i)} For $m\ge2$, $w>0$ and every strict $f=\sgn(a\cdot x-s)$
+\begin{equation}\label{eq:crude}
+ \sqrt m\,\tail m(f)\le\frac52\Bigl(\one_{\abs s\le w}+\frac{2\abs a}w+\frac1{\sqrt m}\Bigr).
+\end{equation}
+For $a=0$ the left-hand side is zero, and otherwise we may divide $a$, $s$ and $w$ by $\abs a$. So let $\abs a=1$, and take $p=1/m$ in~\eqref{eq:change}. As $1-(1-2/m)^k\ge1-e^{-2}$ for $k>m$, the weight $\tail m(f)$ is at most $\frac2{1-e^{-2}}N(1-\frac2m)$, and $\frac2{1-e^{-2}}\le\frac52$. Finally $\abs\chi\le1$, and $\abs\chi^2\le\operatorname{Var}f\le4/w^2$ by Chebyshev if $\abs s>w$.
+
+So the upper limit $B$ of $\sqrt m\sup_f\tail m(f)$ over strict $f$ is finite. We may assume $\abs a=1$. Let $\tau,\eta>0$. Remove the largest weight again and again. After a number of steps bounded in terms of $\tau$ and $\eta$, the remaining weights form a vector of norm $\sigma$ with all entries at most $\tau\sigma$, or $\sigma\le\eta$. Let $k$ be the number of removed bits and $Y$ their part of $a\cdot X$. For each value of these bits, $f$ is a halfspace in the remaining ones with threshold $(s-Y)/\sigma$. By Parseval's identity in the removed bits, $\tail m(f)$ is at most the mean of the weights above $m-k$ of these restrictions.
+
+In the first case Lemma~\ref{lem:regular} bounds each of them, and $\sqrt m\,\tail m(f)\le\kappa K+\eps$ for large $m$. In the second case we may assume that the first removed weight was larger than $\tau$. Then $\Pr(\abs{s-Y}\le\tau)\le\frac12$. If $\abs{s-Y}>\tau$, apply~\eqref{eq:crude} to the restriction, with weights of norm $\sigma\le\eta$ and $w=\tau$. If not, use the bound $B+o(1)$. Thus $\sqrt m\,\tail m(f)\le\frac12B+C\eta/\tau+o(1)$. Together $B\le\max(\kappa K+\eps,\frac12B+C\eta/\tau)$. Let $\eta\to0$ and then $\eps\to0$.
+
+\emph{(ii)} Now $s=0$ and $\ell_m(a)\ge\eps_0$. In the second case the bound $\frac12\kappa K+C\eta/\tau+o(1)$ is enough. In the first case let $v=1-\sigma^2=\E Y^2$. If $v\le\eps_0/2$, then $\eps_0\le\ell_m(a)\le v+\ell_m(a')$ with the normalized rest $a'$, so $\ell_{m-k}(a')\ge\eps_0/4$ for large $m$, and Lemma~\ref{lem:regular} gives a factor $(1+\eps_0/800)^{-1/2}$. If $v>\eps_0/2$, the mean over $Y$ gives the factor
+\[
+ \E e^{-Y^2/(2\sigma^2)}\le\E\Bigl(1-\frac{Y^2}2+\frac{Y^4}8\Bigr)\le1-\frac v2+\frac{3v^2}8\le1-\frac v8\le1-\frac{\eps_0}{16},
+\]
+by $\E Y^4\le3(\E Y^2)^2$. In both cases choose $\eps$, and then $\tau$ and $\eta$, small compared with the gain.
+\end{proof}

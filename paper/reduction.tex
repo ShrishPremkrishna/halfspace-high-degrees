@@ -1,0 +1,8 @@
+\section{Reduction to strict signs and odd degrees}\label{sec:reduction}
+\begin{lemma}\label{lem:lift}
+Let $f=\sgn(a\cdot x-s)$ be strict with $\abs a=1$. There is a strict $f^*=\sgn(a^*\cdot x^*)$ in one more variable with $\abs{a^*}=1$ and $C_m(f^*)\le C_m(f)$ for all $m$. If $\abs{a_i}\le\delta$ for all $i$ and $\abs s\le\delta$, then all $\abs{a^*_i}\le\delta$.
+\end{lemma}
+\begin{proof}
+The function $f^*(x_0,x)=x_0f(x_0x)$ is the sign of $a\cdot x-sx_0$. The character of $A$ becomes that of $A$ if $\abs A$ is odd, and of $\{0\}\cup A$ if $\abs A$ is even. So the weights of odd degrees stay and those of even degrees move up by one, which cannot increase $C_m$. Finally divide by $\sqrt{1+s^2}$.
+\end{proof}
+The lift is that of Gopi~\cite[Proposition~12]{Go}. A halfspace with ties is also strict for another threshold. As the cube is finite, we may move $s$ by less than any given amount, down if the value on ties is $1$ and up otherwise, so that no ties remain and $f$ does not change. A strict halfspace without threshold is odd, so it has weight only on odd degrees, and $H_{m+1}=H_m$ for odd $m$. For $a\ne0$ we divide $a$ and $s$ by $\abs a$. For $a=0$ the function is constant and $C_m(f)=1>H_m$. Therefore Theorem~\ref{thm:main}(i) follows once it is proved for strict signs $f=\sgn(a\cdot x)$, $\abs a=1$, and large odd $m$.
