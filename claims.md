@@ -4,7 +4,7 @@ This index goes through the paper in order. It names for each statement of ours 
 
 All 278 files were compiled from their sources in the release folder.
 
-Names are relative to `Halfspace.Noise`, except those that begin with `Cutoff` or `HighDegree`. The column File gives the module: `Challenge` and the modules `Noise.*` are in the folder [lean](lean/README.md), all others in `lean/High`. `make check` looks up the names in these modules. [N], [P2], [P4] are the papers cited under these names in the source of the paper.
+Names are relative to `Halfspace.Noise`, except those that begin with `Cutoff` or `HighDegree`. The column File gives the module: `Challenge` and the modules `Noise.*` are in the folder [lean](lean/README.md), all others in `lean/High`. `make check` looks up the names in these modules. [N], [P2], [P4], [P5], [Every] are the papers cited under these names in the source of the paper.
 
 | Comparison | Meaning |
 |---|---|
@@ -36,11 +36,13 @@ Names are relative to `Halfspace.Noise`, except those that begin with `Cutoff` o
 | H_0 to H_4; H_m increases to 1 | `H_values`, `H_mono`, `H_limit` | Remarks | equal |
 | H_m is the limit of C_m for majorities on an odd number of bits | `majority_limit` | Remarks | equal, for every m ≥ 0 |
 | W_k decreases in n for these majorities, and C_m > H_m for each of them | | | cited: O'Donnell, Corollary 5.21 and Theorem 5.22 |
+| Equal weights on n bits do not always have the largest weight above degree 2 | | | cited: Gopi, Theorem 11, for odd n ≥ 5. His examples are odd functions, so W_0 = W_2 = 0 |
 | Corollary 1.3 | `tail_corollary`, `tail_asymptotic` | Remarks | equal. The first has the bound, the infimum and that it is not attained, with one m₀. The second has the asymptotics of 1 − H_m |
 | (1.2) | `abel`, `abel_sum` | Remarks | Lean stronger: for every real function on the cube, 0 ≤ r < 1. The second has the convergence of the sum |
 | (1.1) at all m implies Gopi's inequality | `stability_of_degrees` | Remarks | equal, for each single halfspace and 0 ≤ r ≤ 1 |
-| m = 0; H_2 = H_1 | `H_values` | Remarks | H_0 = 0 and H_1 = H_2 = 2/π. C_0 ≥ 0 and C_1 ≤ C_2 hold by definition |
-| The bound for m = 1 | | | cited: [P4] |
+| Gopi's conjecture for every halfspace | | | cited: [Every] |
+| m = 0; H_2 = H_1; H_4 = H_3 | `H_values` | Remarks | H_0 = 0, H_1 = H_2 = 2/π and H_3 = H_4 = 7/(3π). C_0 ≥ 0, C_1 ≤ C_2 and C_3 ≤ C_4 hold by definition |
+| The bounds for m = 1 and m = 3 | | | cited: [P4], [P5] |
 | Theorem 1.1(ii) gives S_r > (2/π) arcsin r for 0 < r < 1 and small weights | `stability_small` | Remarks | equal, with one δ for all n, all halfspaces and all r |
 
 ## Section 2
