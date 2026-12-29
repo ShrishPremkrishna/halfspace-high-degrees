@@ -36,7 +36,7 @@ Names are relative to `Halfspace.Noise`, except those that begin with `Cutoff` o
 | H_0 to H_4; H_m increases to 1 | `H_values`, `H_mono`, `H_limit` | Remarks | equal |
 | H_m is the limit of C_m for majorities on an odd number of bits | `majority_limit` | Remarks | equal, for every m ≥ 0 |
 | W_k decreases in n for these majorities, and C_m > H_m for each of them | | | cited: O'Donnell, Corollary 5.21 and Theorem 5.22 |
-| Equal weights on n bits do not always have the largest weight above degree 2 | | | cited: Gopi, Theorem 11, for odd n ≥ 5. His examples are odd functions, so W_0 = W_2 = 0 |
+| For every odd n ≥ 5 there are halfspaces with W_0 = W_2 = 0 and W_1 smaller than for majority on n bits | | | cited: Gopi, Section 3.2, the example for n = 5 and Theorem 11 for n > 5. His examples are odd functions, so W_0 = W_2 = 0 |
 | Corollary 1.3 | `tail_corollary`, `tail_asymptotic` | Remarks | equal. The first has the bound, the infimum and that it is not attained, with one m₀. The second has the asymptotics of 1 − H_m |
 | (1.2) | `abel`, `abel_sum` | Remarks | Lean stronger: for every real function on the cube, 0 ≤ r < 1. The second has the convergence of the sum |
 | (1.1) at all m implies Gopi's inequality | `stability_of_degrees` | Remarks | equal, for each single halfspace and 0 ≤ r ≤ 1 |
